@@ -1,0 +1,491 @@
+/* ── Reset & Variables ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --transition: 0.3s ease;
+}
+
+/* ── Dark Theme ── */
+[data-theme="dark"] {
+  --bg:        #0d0d0f;
+  --surface:   #141417;
+  --surface2:  #1c1c21;
+  --border:    #2a2a30;
+  --gold:      #c9a84c;
+  --gold-hover:#e8c97e;
+  --text:      #f0ece2;
+  --text2:     #a09c94;
+  --muted:     #6b6870;
+  --shadow:    rgba(0, 0, 0, 0.5);
+  --glow1:     rgba(201, 168, 76, 0.08);
+  --glow2:     rgba(139, 94, 60, 0.06);
+  --select-bg: #0d0d0f;
+  --error:     #e07070;
+}
+
+/* ── Light Theme ── */
+[data-theme="light"] {
+  --bg:        #f5f0e8;
+  --surface:   #ffffff;
+  --surface2:  #faf8f4;
+  --border:    #e0d8cc;
+  --gold:      #a07830;
+  --gold-hover:#8b6520;
+  --text:      #1a1410;
+  --text2:     #5a5048;
+  --muted:     #9a9088;
+  --shadow:    rgba(0, 0, 0, 0.1);
+  --glow1:     rgba(201, 168, 76, 0.12);
+  --glow2:     rgba(139, 94, 60, 0.08);
+  --select-bg: #faf8f4;
+  --error:     #c0392b;
+}
+
+/* ── Base ── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* Atmospheric background glow */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 80%, var(--glow1) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, var(--glow2) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* ── Wrapper ── */
+.wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  animation: fadeUp 0.6s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Top Bar ── */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  transition: color var(--transition);
+}
+
+/* ── Theme Toggle ── */
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  width: 68px;
+  height: 32px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.theme-toggle:hover {
+  border-color: var(--gold);
+}
+
+.toggle-icons {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.toggle-knob {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.35s cubic-bezier(.4, 0, .2, 1);
+}
+
+[data-theme="light"] .toggle-knob {
+  transform: translateX(36px);
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 5.5vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--gold);
+  transition: color var(--transition);
+}
+
+.subtitle {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  transition: color var(--transition);
+}
+
+/* ── Card ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2.2rem 2rem;
+  position: relative;
+  box-shadow: 0 8px 40px var(--shadow);
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Gold top accent line */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ── Field Label ── */
+.field-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  transition: color var(--transition);
+}
+
+/* ── Amount Input ── */
+.amount-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  padding: 0.15rem 0 0.5rem;
+  outline: none;
+  letter-spacing: -0.02em;
+  transition: border-color 0.25s, color var(--transition);
+}
+
+.amount-input:focus {
+  border-color: var(--gold);
+}
+
+.amount-input::placeholder {
+  color: var(--border);
+}
+
+/* ── Currency Row ── */
+.currency-row {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  gap: 0.8rem;
+  align-items: end;
+  margin-top: 1.8rem;
+}
+
+.currency-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.flag-preview {
+  position: absolute;
+  left: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.currency-select {
+  width: 100%;
+  background: var(--select-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  padding: 0.65rem 2rem 0.65rem 2.4rem;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  transition: border-color 0.2s, background-color var(--transition), color var(--transition);
+}
+
+[data-theme="light"] .currency-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a07830' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.currency-select:focus {
+  border-color: var(--gold);
+}
+
+/* ── Swap Button ── */
+.swap-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.swap-btn:hover {
+  background: var(--glow1);
+  border-color: var(--gold);
+}
+
+.swap-btn.spinning svg {
+  animation: spinOnce 0.4s ease;
+}
+
+@keyframes spinOnce {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(180deg); }
+}
+
+/* ── Quick Pairs ── */
+.quick-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-top: 1.4rem;
+}
+
+.pair-chip {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  color: var(--text2);
+  font-family: 'DM Mono', monospace;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.pair-chip:hover {
+  background: var(--glow1);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── Convert Button ── */
+.convert-btn {
+  width: 100%;
+  margin-top: 1.6rem;
+  padding: 0.9rem;
+  background: var(--gold);
+  color: #0d0d0f;
+  border: none;
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.1s;
+}
+
+.convert-btn:hover {
+  filter: brightness(1.12);
+}
+
+.convert-btn:active {
+  transform: scale(0.99);
+}
+
+/* ── Result Area ── */
+.result-area {
+  margin-top: 1.8rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition);
+}
+
+.result-content {
+  width: 100%;
+  text-align: center;
+}
+
+.result-content.hidden {
+  display: none;
+}
+
+.result-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  transition: color var(--transition);
+}
+
+.result-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s, transform 0.4s, color var(--transition);
+}
+
+.result-value.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.result-rate {
+  font-size: 0.6rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  opacity: 0;
+  transition: opacity 0.4s 0.1s, color var(--transition);
+}
+
+.result-rate.show {
+  opacity: 1;
+}
+
+/* ── Error Message ── */
+.error-msg {
+  font-size: 0.72rem;
+  color: var(--error);
+  opacity: 0;
+  transition: opacity 0.3s, color var(--transition);
+}
+
+.error-msg.show {
+  opacity: 1;
+}
+
+/* ── Loader ── */
+.loader {
+  display: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.loader.active {
+  display: block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  margin-top: 1.4rem;
+  font-size: 0.58rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  transition: color var(--transition);
+}
+
+.footer a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .card {
+    padding: 1.6rem 1.2rem;
+  }
+
+  .amount-input {
+    font-size: 2rem;
+  }
+
+  .result-value {
+    font-size: 1.8rem;
+  }
+}
